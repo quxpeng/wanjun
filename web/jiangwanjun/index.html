@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To 婉君</title>
+
+    <!-- SweetAlert2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    <!-- canvas-confetti 撒花 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1" defer></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 加载动画 ==================== -->
+    <div id="loading-screen">
+        <div class="loading-heart">
+            <svg viewBox="0 0 32 29.6" class="heart-svg">
+                <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+        </div>
+        <p class="loading-text">正在加载甜蜜...</p>
+    </div>
+
+    <!-- 暗色模式切换 -->
+    <button id="theme-toggle" class="theme-toggle" title="切换暗色模式">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <!-- ==================== 页面导航箭头 ==================== -->
+    <div id="nav-arrows">
+        <button id="prev-page" class="nav-btn prev-btn" title="上一页">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="page-dots" id="page-dots"></div>
+        <button id="next-page" class="nav-btn next-btn" title="下一页">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+
+    <!-- ==================== 页 1: 首屏 ==================== -->
+    <div class="page active" data-page="0">
+        <section class="hero-section">
+            <div class="particles-container" id="particles"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">To My Dear <span class="highlight-name">婉君</span></h1>
+                <p class="hero-subtitle">你无意间说的话，我都好好收着了</p>
+                <p class="hero-verse">遇见你，是我最美的意外。</p>
+                <div class="hero-date" id="hero-live-date"></div>
+            </div>
+            <div class="click-hint" id="click-hint">
+                <span>点击任意处开始</span>
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 2: 时光胶囊 ==================== -->
+    <div class="page" data-page="1">
+        <section class="page-section timeline-section">
+            <h2 class="section-title">我们的时光胶囊</h2>
+
+            <div class="countdown-box">
+                <p class="countdown-label">我已经喜欢你</p>
+                <div class="countdown-number" id="love-days">0</div>
+                <p class="countdown-unit">天</p>
+                <p class="countdown-date">从 2026年5月20日 开始</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=300&fit=crop&fm=jpg" alt="认识当天" loading="lazy" class="timeline-img">
+                        </div>
+                        <div class="timeline-info">
+                            <span class="timeline-date">2026.5.20</span>
+                            <h3>认识当天</h3>
+                            <p>在520这个特别的日子，遇见了你。心跳漏了一拍，从此世界多了一抹色彩。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=300&fit=crop&fm=jpg" alt="认识一周" loading="lazy" class="timeline-img">
+                        </div>
+                        <div class="timeline-info">
+                            <span class="timeline-date">2026.5.27</span>
+                            <h3>认识一周</h3>
+                            <p>七天，足够让一个人走进心里。每一天的聊天，都让我更想了解你。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=300&fit=crop&fm=jpg" alt="认识半个月" loading="lazy" class="timeline-img">
+                        </div>
+                        <div class="timeline-info">
+                            <span class="timeline-date">2026.6.3</span>
+                            <h3>认识半个月</h3>
+                            <p>半个月的时间，我确定了一件事：我想认真了解你，慢慢地、温柔地靠近。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 3: 关于你的喜好 ==================== -->
+    <div class="page" data-page="2">
+        <section class="page-section about-section">
+            <h2 class="section-title">关于你，我都记得</h2>
+            <p class="section-desc">这些是我认真记下的，关于你的事</p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="陆沉" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">喜欢</span>
+                        <h3>喜欢陆沉</h3>
+                        <p>他的温柔、细致、情绪稳定，我也想努力靠近。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop" alt="风景" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">风景</span>
+                        <h3>傍晚海边 · 林间晚风 · 落日晚霞</h3>
+                        <p>你喜欢的一切，都温柔得像一首诗。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=300&fit=crop" alt="理想型" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">理想型</span>
+                        <h3>温柔细心 · 情绪稳定 · 事事有回应</h3>
+                        <p>我记在备忘录第一条，每天提醒自己。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop" alt="美食" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">美食</span>
+                        <h3>爱面食、甜品、小吃</h3>
+                        <p>想和你一起吃遍所有好吃的，从街头到巷尾。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400&h=300&fit=crop" alt="海边小城" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">向往</span>
+                        <h3>想去海边小城</h3>
+                        <p>吹海风、看日落，和你一起慢慢走。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400&h=300&fit=crop" alt="恋爱观" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">恋爱观</span>
+                        <h3>真诚 · 专一 · 事事报备 · 尊重节奏</h3>
+                        <p>你说的每一个字，我都认真记在心里。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop" alt="饮品" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">饮品</span>
+                        <h3>奶茶 · 果茶 · 牛奶</h3>
+                        <p>第一杯我请，然后我们可以慢慢聊。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-card-img">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=300&fit=crop" alt="心理学博士" loading="lazy">
+                    </div>
+                    <div class="about-card-body">
+                        <span class="about-tag">学业</span>
+                        <h3>心理学博士</h3>
+                        <p>你在研究人心的路上那么认真，我想陪你看沿途的风景。</p>
+                    </div>
+                    <div class="about-heart">♡</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 4: 你的自拍 ==================== -->
+    <div class="page" data-page="3">
+        <section class="page-section chats-section">
+            <h2 class="section-title">你的自拍</h2>
+            <p class="section-desc">我想把每一个你的样子都好好珍藏 📸</p>
+            <div class="chats-gallery" id="selfies-gallery">
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai1.jpg" alt="自拍1" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你笑起来真好看"</p><span class="chat-date">2026.5.20</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai2.jpg" alt="自拍2" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"这张我偷看了好多次"</p><span class="chat-date">2026.5.22</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/ziapi3.jpg" alt="自拍3" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你的眼睛里有星星"</p><span class="chat-date">2026.5.25</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai4.jpg" alt="自拍4" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你的笑容，是我每天的期待"</p><span class="chat-date">2026.5.28</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai5.jpg" alt="自拍5" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"这张照片我设成了壁纸"</p><span class="chat-date">2026.5.30</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai6.jpg" alt="自拍6" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你的侧颜，像一幅画"</p><span class="chat-date">2026.6.1</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/zipai7.jpg" alt="自拍7" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"看到你发的自拍，我嘴角就忍不住上扬"</p><span class="chat-date">2026.6.3</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/ziapai8.jpg" alt="自拍8" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你是我的专属风景"</p><span class="chat-date">2026.6.5</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/ziapai9.jpg" alt="自拍9" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"想把所有的美好都给你"</p><span class="chat-date">2026.6.7</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./zipai/ziapi10.jpg" alt="自拍10" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"遇见你，是我最幸运的事"</p><span class="chat-date">2026.6.10</span></div>
+                </div>
+            </div>
+            <div class="chat-lightbox" id="selfie-lightbox">
+                <span class="lightbox-close">&times;</span>
+                <img class="lightbox-content" id="selfie-lightbox-img">
+                <p class="lightbox-caption" id="selfie-lightbox-caption"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 5: 聊天记录 ==================== -->
+    <div class="page" data-page="4">
+        <section class="page-section chats-section">
+            <h2 class="section-title">我们的聊天记录</h2>
+            <p class="section-desc">那些让我心动的对话，我都截图保存了 💬</p>
+            <div class="chats-gallery" id="chat-records-gallery">
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian0.jpg" alt="聊天截图0" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"从第一条消息开始，我就舍不得删掉"</p><span class="chat-date">2026.5.20</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian1.jpg" alt="聊天截图1" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"那天你说的这句话，让我开心了一整天"</p><span class="chat-date">2026.5.21</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian2.jpg" alt="聊天截图2" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"深夜聊到两点的那次，我一直舍不得说晚安"</p><span class="chat-date">2026.5.24</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian3.jpg" alt="聊天截图3" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你发语音的那条，我反复听了好多遍"</p><span class="chat-date">2026.5.26</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian4.png" alt="聊天截图4" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"就是这条消息，让我确定了你是个特别的人"</p><span class="chat-date">2026.5.29</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian5.jpg" alt="聊天截图5" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"每次看到你发消息，我手机都在发光"</p><span class="chat-date">2026.6.1</span></div>
+                </div>
+                <div class="chat-card">
+                    <div class="chat-img-wrapper">
+                        <img src="./liaotian/liaotian6.png" alt="聊天截图6" loading="lazy" class="chat-img">
+                        <div class="chat-overlay"><span class="chat-overlay-text">点击放大查看</span></div>
+                    </div>
+                    <div class="chat-caption"><p>"你说'哈哈'的时候，我也在屏幕这边笑"</p><span class="chat-date">2026.6.3</span></div>
+                </div>
+            </div>
+            <div class="chat-lightbox" id="chatrecords-lightbox">
+                <span class="lightbox-close">&times;</span>
+                <img class="lightbox-content" id="chatrecords-lightbox-img">
+                <p class="lightbox-caption" id="chatrecords-lightbox-caption"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 8: 祝博士顺利（现为页 6） ==================== -->
+    <div class="page" data-page="5">
+        <section class="page-section wish-section">
+            <h2 class="section-title">愿你博士就读顺利</h2>
+            <p class="section-desc">我想对你说的祝福</p>
+            <div class="wish-card">
+                <div class="wish-icon">🎓</div>
+                <div class="wish-content">
+                    <p>亲爱的婉君，</p>
+                    <p>听说你要读博士了，为你感到骄傲。学术研究的路不会轻松，但你的认真和才华，一定会让你走得很远。</p>
+                    <p>累了的时候记得：有人在远方默默支持你。你不需要一个人扛，我随时都在。</p>
+                    <p>愿你实验顺利，论文顺利，开题顺利，答辩顺利。</p>
+                    <p>愿你每天都能有小小的成就感，也能有甜甜的休息时光。</p>
+                    <p>等你毕业那天，我想送你一束最大最大的花 🌸</p>
+                </div>
+                <div class="wish-footer">
+                    <button id="wish-btn" class="btn-wish">为你加油 💪</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 7: 暧昧互动 ==================== -->
+    <div class="page" data-page="6">
+        <section class="page-section interaction-section">
+            <h2 class="section-title">想对你说的话</h2>
+            <p class="section-desc">有些话，我想亲口告诉你</p>
+            <div class="interaction-grid">
+                <div class="interaction-card" data-action="whisper">
+                    <span class="interaction-icon">💌</span>
+                    <h3>悄悄话</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="hug">
+                    <span class="interaction-icon">🤍</span>
+                    <h3>给你一个拥抱</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="star">
+                    <span class="interaction-icon">✨</span>
+                    <h3>送你一颗星星</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="moon">
+                    <span class="interaction-icon">🌙</span>
+                    <h3>今晚月色真美</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="blush">
+                    <span class="interaction-icon">🌸</span>
+                    <h3>你脸红的样子</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="promise">
+                    <span class="interaction-icon">💍</span>
+                    <h3>一个承诺</h3>
+                    <p>点一下</p>
+                </div>
+                <div class="interaction-card" data-action="miss">
+                    <span class="interaction-icon">🌧️</span>
+                    <h3>想你了</h3>
+                    <p>点一下</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 6: 情书（现为页 8） ==================== -->
+    <div class="page" data-page="7">
+        <section class="page-section love-letter-section">
+            <h2 class="section-title">写给你的一封情书</h2>
+            <div class="letter-card">
+                <div class="letter-content">
+                    <p>亲爱的婉君：</p>
+                    <p>我们还没见过面，但我好像已经认识你很久了。每一次聊天，都让我更期待下一次。</p>
+                    <p>你说的话、发的表情、甚至那些打错的字，我都舍不得删。你说你喜欢陆沉的温柔，你说你喜欢傍晚的海边，你说你希望另一半事事有回应——我都记着，而且想努力成为那样的人。</p>
+                    <p>隔着屏幕的距离，有时候会让我想：如果此刻你就在我身边，该有多好。但我也知道，我们有各自的节奏，所以我不急。</p>
+                    <p>你让我知道，原来用真诚也可以打动一个人。谢谢你愿意花时间了解我，愿意和我聊天，愿意让我走进你的世界。</p>
+                    <p>期待见面的那一天，也珍惜现在的每一句聊天。</p>
+                    <p>——还在等你回复的人</p>
+                </div>
+                <div class="letter-footer">
+                    <button id="surprise-btn" class="btn-surprise">点一下有惊喜 ❤️</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 9: 愿望清单 ==================== -->
+    <div class="page" data-page="8">
+        <section class="page-section bucket-list-section">
+            <h2 class="section-title">有些小事，我想陪你完成</h2>
+            <p class="section-desc">（不急，按你的节奏）</p>
+            <ul class="bucket-list" id="bucket-list-container">
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">去海边小城吹晚风、看落日晚霞</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">一起探店吃甜品、喝奶茶果茶</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">阴天窝在沙发里追剧，偶尔发呆</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">来一场短途闲逛，不赶时间</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">在温柔的晴天逛小吃街</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">下雪天一起散步</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">一起去听一场演唱会</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">在日出时分一起看日出</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">为你做一顿饭</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">手牵手逛超市</span></li>
+                <li class="bucket-item"><span class="bucket-checkbox"></span><span class="bucket-item-text">一起淋一场雨</span></li>
+            </ul>
+        </section>
+    </div>
+
+    <!-- ==================== 页 10: 留言板 ==================== -->
+    <div class="page" data-page="9">
+        <section class="page-section message-section">
+            <h2 class="section-title">你想对我说的话</h2>
+            <p class="section-desc">悄悄话、吐槽、或者甜甜的话，都写在这里吧～</p>
+            <div class="message-form">
+                <textarea id="message-input" class="message-input" placeholder="写下你想说的话..." maxlength="500" rows="3"></textarea>
+                <div class="message-form-footer">
+                    <span class="char-count"><span id="char-count">0</span>/500</span>
+                    <div class="message-btns">
+                        <button id="clear-messages-btn" class="btn-clear">清空留言</button>
+                        <button id="submit-message-btn" class="btn-submit">发送 💌</button>
+                    </div>
+                </div>
+            </div>
+            <div class="message-list" id="message-list"></div>
+        </section>
+    </div>
+
+    <!-- ==================== 页 11: 结尾 ==================== -->
+    <div class="page" data-page="10">
+        <section class="ending-section">
+            <div class="particles-container" id="ending-particles"></div>
+            <div class="ending-content">
+                <h2 class="ending-title">谢谢你，出现在我的生命里</h2>
+                <p class="ending-invite">继续一起书写我们的故事吧</p>
+                <div class="ending-heart">
+                    <svg viewBox="0 0 32 29.6" class="ending-heart-svg">
+                        <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+                    </svg>
+                </div>
+                <div class="live-datetime" id="live-datetime"></div>
+                <button id="restart-btn" class="btn-restart">从头再看一遍 💕</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 背景音乐 -->
+    <button id="music-btn" class="music-btn" title="播放音乐">
+        <span class="music-icon">🎵</span>
+    </button>
+    <audio id="bg-music" preload="none" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <!-- 随机情话按钮 -->
+    <button id="love-words-btn" class="love-words-btn" title="点我一下">
+        <span class="love-words-icon">💭</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
